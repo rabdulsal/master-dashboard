@@ -1,0 +1,1 @@
+{"description":"Master Dashboard — local, runnable codebase version. Ranked #1 task, capture, loops, learning track.","engines":{"node":">=18"},"name":"master-dashboard-local","private":true,"scripts":{"dev":"node --watch server.js","start":"node server.js"},"type":"module","version":"1.0.0"}

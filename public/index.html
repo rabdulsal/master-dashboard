@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Master Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Master Dashboard</h1>
+      <p id="owner-line" class="muted"></p>
+    </div>
+    <p id="formula" class="formula"></p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="todos" role="tab">To-Dos</button>
+    <button class="tab" data-tab="education" role="tab">Education</button>
+  </nav>
+
+  <main>
+    <div id="tab-todos" class="tabpage">
+      <section id="hero"></section>
+      <section id="suggestions"></section>
+
+      <div class="grid">
+        <section class="panel">
+          <h2>Ranked queue</h2>
+          <div id="queue"></div>
+        </section>
+        <section class="panel">
+          <h2>Capture a task</h2>
+          <div id="capture"></div>
+        </section>
+      </div>
+
+      <div class="grid">
+        <section class="panel">
+          <h2>On the loop</h2>
+          <div id="loops"></div>
+        </section>
+        <section class="panel">
+          <h2>Active threads</h2>
+          <div id="threads"></div>
+        </section>
+      </div>
+    </div>
+
+    <div id="tab-education" class="tabpage" hidden>
+      <div id="track-picker" class="pills"></div>
+      <section class="panel">
+        <h2 id="learning-title">Learning track</h2>
+        <div id="learning"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
