@@ -115,8 +115,11 @@ export async function mergeDetail(id, detail) {
 
 export async function saveState(state) {
   await mkdir(dataDir, { recursive: true });
-  const { details: _details, ...persisted } = state; // details live in details.json, never in state.json
+  const { details, ...persisted } = state; // details live in details.json, never in state.json
   await writeFile(statePath, JSON.stringify(persisted, null, 2) + '\n', 'utf8');
+  // A PUT carries the same shape GET returns, details included: persist
+  // them too, so a full-state save (or a seed) never drops the dropdowns.
+  if (details && typeof details === 'object' && !Array.isArray(details)) await writeDetails(details);
   return state;
 }
 
